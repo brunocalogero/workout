@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warrior Protocol: Upper Body</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --bg: #f3f4f6;
+            --card-bg: #ffffff;
+            --text: #1f2937;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 { text-align: center; color: var(--primary); margin-bottom: 20px; }
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+        }
+        .tab-btn {
+            background: white;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex: 1;
+            max-width: 200px;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        .section-title {
+            background: #e0e7ff;
+            color: #3730a3;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin: 30px 0 15px 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-left: 5px solid var(--primary);
+        }
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .card h3 { margin-top: 0; color: var(--primary); }
+        .meta-tags {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        .tag {
+            background: #f3f4f6;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #4b5563;
+            border: 1px solid #e5e7eb;
+        }
+        .tag.weight { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
+        .tag.reps { background: #d1fae5; color: #065f46; border-color: #a7f3d0; }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+            border-radius: 8px;
+            margin-top: 15px;
+            background: #000;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        .hidden { display: none; }
+        .notes { font-size: 0.95rem; color: #4b5563; margin-bottom: 10px; }
+        .check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        .check-item:last-child { border-bottom: none; }
+        .check-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 3px;
+            accent-color: var(--primary);
+        }
+        .reminder {
+            background-color: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            color: #b45309;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Warrior Protocol</h1>
+
+    <div class="reminder">
+        <strong>⚠️ Focus:</strong> Be mindful of shoulder blade position between each rep – Reset if needed!
+    </div>
+
+    <div class="tabs">
+        <div class="tab-btn active" onclick="switchSession('session1')">Session 1</div>
+        <div class="tab-btn" onclick="switchSession('session2')">Session 2</div>
+    </div>
+
+    <div id="shared-pre" class="session-content">
+        <h2 class="section-title">1. Daily Stretches</h2>
+        <div class="card">
+            <div class="notes">Hold each for 30-60 seconds. Do throughout the day or before training.</div>
+            <div class="check-item">
+                <input type="checkbox">
+                <div><strong>Neck Stretches:</strong> Sit on hand. Ear to shoulder, then tilt head forward.</div>
+            </div>
+            <div class="check-item">
+                <input type="checkbox">
+                <div><strong>Pec Stretch:</strong> Snow angels on foam roller or in doorway.</div>
+            </div>
+            <div class="check-item">
+                <input type="checkbox">
+                <div><strong>Lat Stretch:</strong> Child's pose or forearms on sofa in kneeling.</div>
+            </div>
+        </div>
+
+        <h2 class="section-title">2. Warm Up</h2>
+        <div class="card">
+            <div class="check-item"><input type="checkbox"> <div><strong>Wrist Circles</strong> (On hands and knees)</div></div>
+            <div class="check-item"><input type="checkbox"> <div><strong>Child's Pose</strong> (Move hands to sides to open lats)</div></div>
+            <div class="check-item"><input type="checkbox"> <div><strong>Thread the Needle OR Lunge Twists</strong> (Mid-back rotations)</div></div>
+            <div class="check-item"><input type="checkbox"> <div><strong>Scapula Press Ups</strong> (In 4-point kneeling or high plank. Keep neck in double chin position)</div></div>
+        </div>
+        
+        <div class="card">
+            <h3>Band Pull Aparts (Light Band)</h3>
+            <div class="notes">Pull band apart with straight arms. Keep tension as you raise arms to ceiling. Lower back down.</div>
+            <div class="meta-tags"><span class="tag">1 Set</span><span class="tag reps">30-60 secs</span></div>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/bIBlZ_VzlHI" allowfullscreen></iframe>
+            </div>
+        </div>
+        
+         <div class="card">
+            <h3>Banded Row (Light Band)</h3>
+            <div class="notes">Pull band open across chest – rear delt and shoulder blades should be working here.</div>
+            <div class="meta-tags"><span class="tag">1 Set</span><span class="tag reps">30-60 secs</span></div>
+        </div>
+    </div>
+
+    <div id="session1" class="session-content">
+        <h2 class="section-title">3. Session 1 Workout</h2>
+
+        <div class="card">
+            <h3>Incline Bench Reverse T & W Flys</h3>
+            <div class="notes">Chest stays flat on bench. Pull from shoulder blades squeezing together. Hands as high as elbows and shoulders.</div>
+            <div class="meta-tags">
+                <span class="tag">3 Sets</span>
+                <span class="tag reps">12 Reps</span>
+                <span class="tag weight">2-4kg+</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Incline Bench Double Arm DB Row</h3>
+            <div class="notes">Work to fatigue – finish extra reps with rhomboid shrugs.</div>
+            <div class="meta-tags">
+                <span class="tag">3 Sets</span>
+                <span class="tag reps">12-15 Reps</span>
+                <span class="tag weight">2 x 18kg</span>
+            </div>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/tZUYS7X50so" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Single Arm Lat Pull Down</h3>
+            <div class="notes">Cable. Half kneeling. Pull down wide, palm facing forward. Finish with elbow tucked into side.</div>
+            <div class="meta-tags">
+                <span class="tag">3 Sets</span>
+                <span class="tag reps">12 Reps</span>
+            </div>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/wYy32uk4Bu8" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Seated Wide Arm Strict Press</h3>
+            <div class="notes">Upright trunk. Elbows bent at 90 deg. Push above head, finish directly above shoulder joint. Slow return.</div>
+            <div class="meta-tags">
+                <span class="tag">3 Sets</span>
+                <span class="tag reps">12 Reps</span>
+                <span class="tag weight">6kg</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Incline Bench Bicep Curls</h3>
+            <div class="notes">Bench at 45 degrees. Let arms hang in full extension. Supinated grip (palms forward).</div>
+            <div class="meta-tags">
+                <span class="tag">3 Sets</span>
+                <span class="tag reps">12 Reps</span>
+                <span class="tag weight">8kg+</span>
+            </div>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/aG7CXiKxepw" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Flat Bench Chest Flys</h3>
+            <div class="notes">Straight arms. Drop arms out to side as low as you can to open chest. Bring back to start above sternum.</div>
+            <div class="meta-tags">
+                <span class="tag">3 Sets</span>
+                <span class="tag reps">12 Reps</span>
+                <span class="tag weight">3kg</span>
+            </div>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/9yUse9uxGV8" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Dumbbell Lateral Raise (Lu Raises)</h3>
+            <div class="notes">Slight lean forward. Straight elbows. Raise out to side, reach away, up into a Y position above head.</div>
+            <div class="meta-tags">
+                <span class="tag">3 Sets</span>
+                <span class="tag reps">12 Reps</span>
+                <span class="tag weight">2kg</span>
+            </div>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/tlJhw6OFOao" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Skull Crusher (Bar)</h3>
+            <div class="meta-tags">
+                <span class="tag">3 Sets</span>
+                <span class="tag reps">12 Reps</span>
+                <span class="tag weight">10kg</span>
+            </div>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/l3rHYPtMUo8" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <div id="session2" class="session-content hidden">
+        <h2 class="section-title">3. Session 2 Workout</h2>
+
+        <div class="card">
+            <h3>Incline Bench Reverse A & Y Flys</h3>
+            <div class="notes">Chest stays flat on bench. Pull from shoulder blades squeezing together. Hands as high as elbows and shoulders.</div>
+            <div class="meta-tags">
+                <span class="tag">3 Sets</span>
+                <span class="tag reps">12 Reps</span>
+                <span class="tag weight">2-4kg+</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Incline Bench Wide Arm Chest Press</h3>
+            <div class="meta-tags">
+                <span class="tag">3 Sets</span>
+                <span class="tag reps">15 Reps</span>
+                <span class="tag weight">8kg+</span>
+            </div>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/kIpagzRxFPo" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Double Arm Lat Pull (Rope)</h3>
+            <div class="meta-tags">
+                <span class="tag">3 Sets</span>
+                <span class="tag reps">12 Reps</span>
+            </div>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/X4yysi8wtJQ" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Cable Face Pulls</h3>
+            <div class="notes">Double arm with shoulder external rotation. Pull to forehead. Perform in half kneeling.</div>
+            <div class="meta-tags">
+                <span class="tag">3 Sets</span>
+                <span class="tag reps">12 Reps</span>
+            </div>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/lbt7obncwVs" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Seated Mid-Delt Y Raise</h3>
+            <div class="notes">Incline bench. Rest shoulders back, head off bench. Reach away into Y position, squeezing mid-delt.</div>
+            <div class="meta-tags">
+                <span class="tag">3 Sets</span>
+                <span class="tag reps">12 Reps</span>
+                <span class="tag weight">4kg</span>
+            </div>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/Zh504SC6sIo" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Above Head Tricep Cable Extensions</h3>
+            <div class="notes">Stand in front and slightly to side of cable. Hand starts behind head. Extend elbow.</div>
+            <div class="meta-tags">
+                <span class="tag">3 Sets</span>
+                <span class="tag reps">12 Reps</span>
+            </div>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/DiQXVDqcRMA" allowfullscreen></iframe>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3>Dead Hang</h3>
+            <div class="notes">Focus on scapula activations.</div>
+            <div class="meta-tags"><span class="tag">Activations</span></div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function switchSession(sessionId) {
+        // Hide all session specific content (but keep shared visible)
+        document.getElementById('session1').classList.add('hidden');
+        document.getElementById('session2').classList.add('hidden');
+        
+        // Remove active class from buttons
+        const buttons = document.querySelectorAll('.tab-btn');
+        buttons.forEach(btn => btn.classList.remove('active'));
+        
+        // Show selected session
+        document.getElementById(sessionId).classList.remove('hidden');
+        
+        // Add active class to clicked button
+        event.target.classList.add('active');
+        
+        // Scroll to top of workout section
+        document.getElementById('shared-pre').scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
